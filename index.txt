@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Питон: Функции 🛠️</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:     #eef6ff;
+    --card:   #ffffff;
+    --border: #cfe0f5;
+    --text:   #0e1f2d;
+    --muted:  #607a99;
+    --blue:   #2980b9;
+    --teal:   #0fb8a0;
+    --green:  #27ae60;
+    --yellow: #f0a500;
+    --pink:   #e91e8c;
+    --purple: #7c3aed;
+    --orange: #e67e22;
+    --red:    #e74c3c;
+    --shadow: rgba(14,31,45,0.09);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Baloo 2', cursive;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    display: block;
+    height: 12px;
+    background:
+      linear-gradient(135deg, var(--teal) 25%, transparent 25%) -10px 0,
+      linear-gradient(225deg, var(--teal) 25%, transparent 25%) -10px 0,
+      linear-gradient(315deg, var(--teal) 25%, transparent 25%),
+      linear-gradient(45deg,  var(--teal) 25%, transparent 25%);
+    background-size: 20px 12px;
+    background-color: var(--bg);
+  }
+
+  .wrapper {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 20px 20px 60px;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 32px 0 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--teal);
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero h1 em::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    height: 6px;
+    background: var(--teal);
+    opacity: 0.25;
+    border-radius: 3px;
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  .pill-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .pill {
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* CONCEPT BOX */
+  .concept {
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 20px;
+    padding: 22px 28px;
+    margin: 8px 0 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .concept-icon { font-size: 2.8rem; flex-shrink: 0; line-height: 1; }
+
+  .concept-body h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--teal);
+  }
+
+  .concept-body p {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    opacity: 0.8;
+  }
+
+  .concept-body code {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(255,255,255,0.1);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.88rem;
+    color: #a0f0e0;
+  }
+
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 620px) {
+    .grid { grid-template-columns: 1fr; }
+    .concept { flex-direction: column; gap: 10px; }
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    border: 2px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 4px 16px var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px var(--shadow);
+  }
+
+  .card.wide { grid-column: 1 / -1; }
+
+  .card-top {
+    padding: 16px 20px 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .card-icon { font-size: 2.1rem; flex-shrink: 0; line-height: 1; }
+
+  .card-meta { flex: 1; }
+
+  .card-num {
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    opacity: 0.4;
+    margin-bottom: 1px;
+  }
+
+  .card-title {
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .card-badge {
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .badge-basic  { background: #dff0e8; color: #1a7a40; }
+  .badge-param  { background: #deeeff; color: #1a5080; }
+  .badge-return { background: #f0e4ff; color: #6b21d6; }
+
+  /* Accent borders */
+  .c1  { border-left: 5px solid #0fb8a0; }
+  .c2  { border-left: 5px solid #2980b9; }
+  .c3  { border-left: 5px solid #7c3aed; }
+  .c4  { border-left: 5px solid #27ae60; }
+  .c5  { border-left: 5px solid #f0a500; }
+  .c6  { border-left: 5px solid #e91e8c; }
+  .c7  { border-left: 5px solid #e67e22; }
+  .c8  { border-left: 5px solid #e74c3c; }
+  .c9  { border-left: 5px solid #16a085; }
+  .c10 { border-left: 5px solid #8e44ad; }
+
+  /* CODE AREA */
+  .code-area { padding: 16px 18px; flex: 1; }
+
+  .code-block {
+    background: #0d1b2a;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.8;
+    overflow-x: auto;
+    white-space: pre;
+    color: #cdd6f4;
+  }
+
+  /* Syntax */
+  .kw  { color: #c792ea; font-weight: 700; }
+  .str { color: #a6e3a1; }
+  .num { color: #fab387; }
+  .var { color: #89dceb; }
+  .cmt { color: #4a5568; font-style: italic; }
+  .op  { color: #f38ba8; }
+  .fn  { color: #89b4fa; }
+  .ret { color: #f9e2af; font-weight: 700; }
+  .boo { color: #f9e2af; font-weight: 700; }
+  .param { color: #ffb347; }
+
+  /* CONTROLS */
+  .controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ctrl-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .ctrl-input {
+    flex: 1;
+    min-width: 70px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.9rem;
+    font-weight: 700;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .ctrl-input:focus { border-color: var(--teal); }
+
+  .ctrl-select {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.88rem;
+    font-weight: 700;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* TRY BUTTON */
+  .try-area { padding: 0 18px 18px; }
+
+  .try-btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .try-btn:hover {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  .result-box {
+    margin-top: 10px;
+    background: #edfaf5;
+    border: 2px solid #a8e6cc;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: #0d5c35;
+    line-height: 1.7;
+    display: none;
+    animation: pop 0.2s ease;
+  }
+
+  .result-box .res-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--teal);
+    margin-bottom: 4px;
+    font-family: 'Baloo 2', cursive;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.95); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+  }
+
+  /* DIVIDER */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 18px;
+  }
+
+  .section-title h2 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+  }
+
+  .section-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* FOOTER */
+  .footer-note {
+    text-align: center;
+    margin-top: 40px;
+    padding: 26px;
+    background: var(--text);
+    border-radius: 20px;
+    color: var(--bg);
+  }
+
+  .footer-note .fn-emoji { font-size: 2.4rem; display: block; margin-bottom: 8px; }
+  .footer-note h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
+  .footer-note p  { font-size: 0.88rem; opacity: 0.65; }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Примеры с <em>функциями</em> 🛠️</h1>
+    <p>Функция — это мини-программа внутри программы.<br>Придумай один раз — используй сколько угодно!</p>
+    <div class="pill-row">
+      <span class="pill">def</span>
+      <span class="pill">параметры</span>
+      <span class="pill">return</span>
+      <span class="pill">вызов функции</span>
+    </div>
+  </div>
+
+  <!-- CONCEPT -->
+  <div class="concept">
+    <div class="concept-icon">📦</div>
+    <div class="concept-body">
+      <h3>Как устроена функция?</h3>
+      <p>
+        <code>def имя(параметры):</code> — создаём функцию<br>
+        <code>    тело</code> — что она делает (с отступом!)<br>
+        <code>    return результат</code> — что возвращает обратно<br><br>
+        Потом вызываем: <code>имя(значения)</code> — и она работает!
+      </p>
+    </div>
+  </div>
+
+  <!-- SECTION 1: базовые -->
+  <div class="section-title">
+    <h2>🌱 Простые функции</h2>
+    <span class="section-tag badge-basic">без параметров</span>
+  </div>
+
+  <div class="grid">
+
+    <!-- 1 -->
+    <div class="card c1">
+      <div class="card-top">
+        <div class="card-icon">👋</div>
+        <div class="card-meta">
+          <div class="card-num">Пример 1</div>
+          <div class="card-title">Поздоровайся!</div>
+        </div>
+        <span class="card-badge badge-basic">простая</span>
+      </div>
+      <div class="code-area">
+        <div class="code-block"><span class="kw">def</span> <span class="fn">поздороваться</span>():
+    <span class="fn">print</span>(<span class="str">"Привет! 👋"</span>)
+    <span class="fn">print</span>(<span class="str">"Я умею кодить!"</span>)
+
+<span class="cmt"># Вызываем функцию</span>
+<span class="fn">поздороваться</span>()
+<span class="fn">поздороваться</span>()
+<span class="fn">поздороваться</span>()</div>
+      </div>
+      <div class="try-area">
+        <button class="try-btn" onclick="run1()">▶ Запустить</button>
+        <div class="result-box" id="r1"><div class="res-label">📺 Результат</div><span id="r1t"></span></div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card c2">
+      <div class="card-top">
+        <div class="card-icon">⭐</div>
+        <div class="card-meta">
+          <div class="card-num">Пример 2</div>
+          <div class="card-title">Нарисуй звёздочки</div>
+        </div>
+        <span class="card-badge badge-basic">простая</span>
+      </div>
+      <div class="code-area">
+        <div class="code-block"><span class="kw">def</span> <span class="fn">звёздочки</span>():
+    <span class="fn">print</span>(<span class="str">"⭐⭐⭐⭐⭐"</span>)
+    <span class="fn">print</span>(<span class="str">"⭐ МОЛОДЕЦ ⭐"</span>)
+    <span class="fn">print</span>(<span class="str">"⭐⭐⭐⭐⭐"</span>)
+
+<span class="fn">звёздочки</span>()
+<span class="fn">print</span>(<span class="str">"---"</span>)
+<span class="fn">звёздочки</span>()</div>
+      </div>
+      <div class="try-area">
+        <button class="try-btn" onclick="run2()">▶ Запустить</button>
+        <div class="result-box" id="r2"><div class="res-label">📺 Результат</div><span id="r2t"></span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 2: с параметрами -->
+  <div class="section-title">
+    <h2>🎯 С параметрами</h2>
+    <span class="section-tag badge-param">передаём данные</span>
+  </div>
+
+  <div class="grid">
+
+    <!-- 3 -->
+    <div class="card c3">
+      <div class="card-top">
+        <div class="card-icon">🙋</div>
+        <div class="card-meta">
+          <div class="card-num">Пример 3</div>
+          <div class="card-title">Привет по имени</div>
+        </div>
+        <span class="card-badge badge-param">1 параметр</span>
+      </div>
+      <div class="code-area">
+        <div class="controls">
+          <span class="ctrl-label">имя =</span>
+          <input class="ctrl-input" id="i3" type="text" value="Алиса">
+        </div>
+        <div class="code-block"><span class="kw">def</span> <span class="fn">привет</span>(<span class="param">имя</span>):
+    <span class="fn">print</span>(<span class="str">"Привет,"</span>, <span class="param">имя</span>, <span class="str">"👋"</span>)
+    <span class="fn">print</span>(<span class="param">имя</span>, <span class="str">"- крутой кодер!"</span>)
+
+<span class="fn">привет</span>(<span class="str">"Алиса"</span>)
+<span class="fn">привет</span>(<span class="str">"Артём"</span>)</div>
+      </div>
+      <div class="try-area">
+        <button class="try-btn" onclick="run3()">▶ Запустить</button>
+        <div class="result-box" id="r3"><div class="res-label">📺 Результат</div><span id="r3t"></span></div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card c4">
+      <div class="card-top">
+        <div class="card-icon">🎂</div>
+        <div class="card-meta">
+          <div class="card-num">Пример 4</div>
+          <div class="card-title">С днём рождения!</div>
+        </div>
+        <span class="card-badge badge-param">2 параметра</span>
+      </div>
+      <div class="code-area">
+        <div class="controls">
+          <span class="ctrl-label">имя =</span>
+          <input class="ctrl-input" id="i4a" type="text" value="Максим" style="max-width:90px">
+          <span class="ctrl-label">лет =</span>
+          <input class="ctrl-input" id="i4b" type="number" value="9" style="max-width:60px">
+        </div>
+        <div class="code-block"><span class="kw">def</span> <span class="fn">поздравить</span>(<span class="param">имя</span>, <span class="param">лет</span>):
+    <span class="fn">print</span>(<span class="str">"🎂 С ДР,"</span>, <span class="param">имя</span>, <span class="str">"!"</span>)
+    <span class="fn">print</span>(<span class="str">"Тебе уже"</span>, <span class="param">лет</span>, <span class="str">"лет!"</span>)
+    <span class="fn">print</span>(<span class="str">"🎉🎈🎁"</span>)
+
+<span class="fn">поздравить</span>(<span class="str">"Максим"</span>, <span class="num">9</span>)</div>
+      </div>
+      <div class="try-area">
+        <button class="try-btn" onclick="run4()">▶ Запустить</button>
+        <div class="result-box" id="r4"><div class="res-label">📺 Результат</div><span id="r4t"></span></div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card c5">
+      <div class="card-top">
+        <div class="card-icon">🔁</div>
+        <div class="card-meta">
+          <div class="card-num">Пример 5</div>
+          <div class="card-title">Повтори слово N раз</div>
+        </div>
+        <span class="card-badge badge-param">2 параметра</span>
+      </div>
+      <div class="code-area">
+        <div class="controls">
+          <span class="ctrl-label">слово =</span>
+          <input class="ctrl-input" id="i5a" type="text" value="Ура" style="max-width:80px">
+          <span class="ctrl-label">раз =</span>
+          <input class="ctrl-input" id="i5b" type="number" value="3" min="1" max="8" style="max-width:55px">
+        </div>
+        <div class="code-block"><span class="kw">def</span> <span class="fn">повторить</span>(<span class="param">слово</span>, <span class="param">раз</span>):
+    <span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="param">раз</span>):
+        <span class="fn">print</span>(<span class="param">слово</span>, <span class="str">"!"</span>)
+
+<span class="fn">повторить</span>(<span class="str">"Ура"</span>, <span class="num">3</span>)</div>
+      </div>
+      <div class="try-area">
+        <button class="try-btn" onclick="run5()">▶ Запустить</button>
+        <div class="result-box" id="r5"><div class="res-label">📺 Результат</div><span id="r5t"></span></div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card c6">
+      <div class="card-top">
+        <div class="card-icon">📏</div>
+        <div class="card-meta">
+          <div class="card-num">Пример 6</div>
+          <div class="card-title">Нарисуй лесенку</div>
+        </div>
+        <span class="card-badge badge-param">1 параметр</span>
+      </div>
+      <div class="code-area">
+        <div class="controls">
+          <span class="ctrl-label">высота =</span>
+          <input class="ctrl-input" id="i6" type="number" value="5" min="1" max="8">
+        </div>
+        <div class="code-block"><span class="kw">def</span> <span class="fn">лесенка</span>(<span class="param">высота</span>):
+    <span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="param">высота</span><span class="op">+</span><span class="num">1</span>):
+        <span class="fn">print</span>(<span class="str">"🟦"</span> <span class="op">*</span> <span class="var">i</span>)
+
+<span class="fn">лесенка</span>(<span class="num">5</span>)</div>
+      </div>
+      <div class="try-area">
+        <button class="try-btn" onclick="run6()">▶ Запустить</button>
+        <div class="result-box" id="r6"><div class="res-label">📺 Результат</div><span id="r6t"></span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 3: с return -->
+  <div class="section-title">
+    <h2>🔙 С return — возвращают результат</h2>
+    <span class="section-tag badge-return">return</span>
+  </div>
+
+  <div class="grid">
+
+    <!-- 7 -->
+    <div class="card c7">
+      <div class="card-top">
+        <div class="card-icon">➕</div>
+        <div class="card-meta">
+          <div class="card-num">Пример 7</div>
+          <div class="card-title">Сложить два числа</div>
+        </div>
+        <span class="card-badge badge-return">return</span>
+      </div>
+      <div class="code-area">
+        <div class="controls">
+          <span class="ctrl-label">а =</span>
+          <input class="ctrl-input" id="i7a" type="number" value="15" style="max-width:65px">
+          <span class="ctrl-label">б =</span>
+          <input class="ctrl-input" id="i7b" type="number" value="27" style="max-width:65px">
+        </div>
+        <div class="code-block"><span class="kw">def</span> <span class="fn">сложить</span>(<span class="param">а</span>, <span class="param">б</span>):
+    <span class="ret">return</span> <span class="param">а</span> <span class="op">+</span> <span class="param">б</span>
+
+<span class="var">сумма</span> <span class="op">=</span> <span class="fn">сложить</span>(<span class="num">15</span>, <span class="num">27</span>)
+<span class="fn">print</span>(<span class="str">"Результат:"</span>, <span class="var">сумма</span>)
+<span class="fn">print</span>(<span class="str">"Двойная сумма:"</span>, <span class="var">сумма</span> <span class="op">*</span> <span class="num">2</span>)</div>
+      </div>
+      <div class="try-area">
+        <button class="try-btn" onclick="run7()">▶ Запустить</button>
+        <div class="result-box" id="r7"><div class="res-label">📺 Результат</div><span id="r7t"></span></div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="card c8">
+      <div class="card-top">
+        <div class="card-icon">🔲</div>
+        <div class="card-meta">
+          <div class="card-num">Пример 8</div>
+          <div class="card-title">Площадь прямоугольника</div>
+        </div>
+        <span class="card-badge badge-return">return</span>
+      </div>
+      <div class="code-area">
+        <div class="controls">
+          <span class="ctrl-label">длина =</span>
+          <input class="ctrl-input" id="i8a" type="number" value="6" style="max-width:60px">
+          <span class="ctrl-label">ширина =</span>
+          <input class="ctrl-input" id="i8b" type="number" value="4" style="max-width:60px">
+        </div>
+        <div class="code-block"><span class="kw">def</span> <span class="fn">площадь</span>(<span class="param">д</span>, <span class="param">ш</span>):
+    <span class="ret">return</span> <span class="param">д</span> <span class="op">*</span> <span class="param">ш</span>
+
+<span class="var">п</span> <span class="op">=</span> <span class="fn">площадь</span>(<span class="num">6</span>, <span class="num">4</span>)
+<span class="fn">print</span>(<span class="str">"Площадь:"</span>, <span class="var">п</span>, <span class="str">"м²"</span>)
+<span class="fn">print</span>(<span class="str">"Периметр:"</span>, (<span class="num">6</span><span class="op">+</span><span class="num">4</span>)<span class="op">*</span><span class="num">2</span>, <span class="str">"м"</span>)</div>
+      </div>
+      <div class="try-area">
+        <button class="try-btn" onclick="run8()">▶ Запустить</button>
+        <div class="result-box" id="r8"><div class="res-label">📺 Результат</div><span id="r8t"></span></div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="card c9">
+      <div class="card-top">
+        <div class="card-icon">🧮</div>
+        <div class="card-meta">
+          <div class="card-num">Пример 9</div>
+          <div class="card-title">Больше или меньше?</div>
+        </div>
+        <span class="card-badge badge-return">return + if</span>
+      </div>
+      <div class="code-area">
+        <div class="controls">
+          <span class="ctrl-label">a =</span>
+          <input class="ctrl-input" id="i9a" type="number" value="10" style="max-width:60px">
+          <span class="ctrl-label">b =</span>
+          <input class="ctrl-input" id="i9b" type="number" value="7" style="max-width:60px">
+        </div>
+        <div class="code-block"><span class="kw">def</span> <span class="fn">максимум</span>(<span class="param">а</span>, <span class="param">б</span>):
+    <span class="kw">if</span> <span class="param">а</span> <span class="op">&gt;</span> <span class="param">б</span>:
+        <span class="ret">return</span> <span class="param">а</span>
+    <span class="kw">else</span>:
+        <span class="ret">return</span> <span class="param">б</span>
+
+<span class="var">большее</span> <span class="op">=</span> <span class="fn">максимум</span>(<span class="num">10</span>, <span class="num">7</span>)
+<span class="fn">print</span>(<span class="str">"Большее:"</span>, <span class="var">большее</span>)</div>
+      </div>
+      <div class="try-area">
+        <button class="try-btn" onclick="run9()">▶ Запустить</button>
+        <div class="result-box" id="r9"><div class="res-label">📺 Результат</div><span id="r9t"></span></div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="card c10">
+      <div class="card-top">
+        <div class="card-icon">🔢</div>
+        <div class="card-meta">
+          <div class="card-num">Пример 10</div>
+          <div class="card-title">Таблица умножения</div>
+        </div>
+        <span class="card-badge badge-return">цикл внутри</span>
+      </div>
+      <div class="code-area">
+        <div class="controls">
+          <span class="ctrl-label">число =</span>
+          <input class="ctrl-input" id="i10" type="number" value="3" min="1" max="9">
+        </div>
+        <div class="code-block"><span class="kw">def</span> <span class="fn">таблица</span>(<span class="param">н</span>):
+    <span class="fn">print</span>(<span class="str">"Таблица на"</span>, <span class="param">н</span>)
+    <span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">11</span>):
+        <span class="fn">print</span>(<span class="param">н</span>, <span class="str">"×"</span>, <span class="var">i</span>,
+              <span class="str">"="</span>, <span class="param">н</span> <span class="op">*</span> <span class="var">i</span>)
+
+<span class="fn">таблица</span>(<span class="num">3</span>)</div>
+      </div>
+      <div class="try-area">
+        <button class="try-btn" onclick="run10()">▶ Запустить</button>
+        <div class="result-box" id="r10"><div class="res-label">📺 Результат</div><span id="r10t"></span></div>
+      </div>
+    </div>
+
+    <!-- 11 WIDE: функция вызывает функцию -->
+    <div class="card wide c1">
+      <div class="card-top">
+        <div class="card-icon">🔗</div>
+        <div class="card-meta">
+          <div class="card-num">Пример 11 — СУПЕР!</div>
+          <div class="card-title">Функция вызывает другую функцию</div>
+        </div>
+        <span class="card-badge badge-return">функции вместе</span>
+      </div>
+      <div class="code-area" style="display:grid; grid-template-columns:1fr 1fr; gap:14px">
+        <div>
+          <div class="controls">
+            <span class="ctrl-label">имя =</span>
+            <input class="ctrl-input" id="i11a" type="text" value="Дракон">
+            <span class="ctrl-label">баллы =</span>
+            <input class="ctrl-input" id="i11b" type="number" value="95" min="0" max="100" style="max-width:65px">
+          </div>
+          <div class="code-block"><span class="kw">def</span> <span class="fn">оценка</span>(<span class="param">б</span>):
+    <span class="kw">if</span> <span class="param">б</span> <span class="op">&gt;=</span> <span class="num">90</span>:
+        <span class="ret">return</span> <span class="str">"Отлично ⭐"</span>
+    <span class="kw">elif</span> <span class="param">б</span> <span class="op">&gt;=</span> <span class="num">70</span>:
+        <span class="ret">return</span> <span class="str">"Хорошо 👍"</span>
+    <span class="kw">else</span>:
+        <span class="ret">return</span> <span class="str">"Учись 📚"</span>
+
+<span class="kw">def</span> <span class="fn">отчёт</span>(<span class="param">имя</span>, <span class="param">баллы</span>):
+    <span class="var">рез</span> <span class="op">=</span> <span class="fn">оценка</span>(<span class="param">баллы</span>)
+    <span class="fn">print</span>(<span class="str">"Ученик:"</span>, <span class="param">имя</span>)
+    <span class="fn">print</span>(<span class="str">"Баллы:"</span>, <span class="param">баллы</span>)
+    <span class="fn">print</span>(<span class="str">"Итог:"</span>, <span class="var">рез</span>)
+
+<span class="fn">отчёт</span>(<span class="str">"Дракон"</span>, <span class="num">95</span>)</div>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:flex-end; gap:10px">
+          <div style="background:#0d1b2a; border-radius:12px; padding:14px 16px; font-family:'JetBrains Mono',monospace; font-size:0.82rem; line-height:1.7; color:#8899aa;">
+            <div style="color:#4a5568; font-style:italic; margin-bottom:6px"># Схема работы:</div>
+            <div style="color:#89b4fa">отчёт("Дракон", 95)</div>
+            <div style="color:#4a5568; padding-left:12px">↓ вызывает</div>
+            <div style="color:#89b4fa; padding-left:12px">оценка(95)</div>
+            <div style="color:#4a5568; padding-left:24px">↓ возвращает</div>
+            <div style="color:#a6e3a1; padding-left:24px">"Отлично ⭐"</div>
+            <div style="color:#4a5568; padding-left:12px">↓ использует</div>
+            <div style="color:#cdd6f4; padding-left:12px">print("Итог: Отлично ⭐")</div>
+          </div>
+        </div>
+      </div>
+      <div class="try-area">
+        <button class="try-btn" onclick="run11()">▶ Запустить</button>
+        <div class="result-box" id="r11"><div class="res-label">📺 Результат</div><span id="r11t"></span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    <span class="fn-emoji">🛠️</span>
+    <h3>Меняй значения — смотри как работают функции!</h3>
+    <p>Функция — как рецепт: написал один раз, готовишь сколько угодно</p>
+  </div>
+
+</div>
+
+<script>
+  function show(id, lines) {
+    const box = document.getElementById('r' + id);
+    document.getElementById('r' + id + 't').innerHTML = lines.join('<br>');
+    box.style.display = 'block';
+  }
+
+  function v(id) { return document.getElementById(id).value.trim(); }
+  function n(id) { return parseFloat(document.getElementById(id).value) || 0; }
+
+  function run1() {
+    show(1, ['Привет! 👋', 'Я умею кодить!', '---', 'Привет! 👋', 'Я умею кодить!', '---', 'Привет! 👋', 'Я умею кодить!']);
+  }
+
+  function run2() {
+    show(2, ['⭐⭐⭐⭐⭐', '⭐ МОЛОДЕЦ ⭐', '⭐⭐⭐⭐⭐', '---', '⭐⭐⭐⭐⭐', '⭐ МОЛОДЕЦ ⭐', '⭐⭐⭐⭐⭐']);
+  }
+
+  function run3() {
+    const имя = v('i3') || 'Друг';
+    show(3, [`Привет, ${имя} 👋`, `${имя} - крутой кодер!`]);
+  }
+
+  function run4() {
+    const имя = v('i4a') || 'Друг';
+    const лет = parseInt(v('i4b')) || 0;
+    show(4, [`🎂 С ДР, ${имя} !`, `Тебе уже ${лет} лет!`, `🎉🎈🎁`]);
+  }
+
+  function run5() {
+    const слово = v('i5a') || 'Ура';
+    const раз = Math.min(Math.max(parseInt(v('i5b')) || 1, 1), 8);
+    const lines = [];
+    for (let i = 0; i < раз; i++) lines.push(слово + ' !');
+    show(5, lines);
+  }
+
+  function run6() {
+    const h = Math.min(Math.max(parseInt(v('i6')) || 1, 1), 8);
+    const lines = [];
+    for (let i = 1; i <= h; i++) lines.push('🟦'.repeat(i));
+    show(6, lines);
+  }
+
+  function run7() {
+    const a = n('i7a'), b = n('i7b');
+    const s = a + b;
+    show(7, [`Результат: ${s}`, `Двойная сумма: ${s * 2}`]);
+  }
+
+  function run8() {
+    const д = n('i8a'), ш = n('i8b');
+    show(8, [`Площадь: ${д * ш} м²`, `Периметр: ${(д + ш) * 2} м`]);
+  }
+
+  function run9() {
+    const a = n('i9a'), b = n('i9b');
+    const max = a > b ? a : b;
+    show(9, [`Большее: ${max}`]);
+  }
+
+  function run10() {
+    const н = Math.min(Math.max(parseInt(v('i10')) || 1, 1), 9);
+    const lines = [`Таблица на ${н}`];
+    for (let i = 1; i <= 10; i++) lines.push(`${н} × ${i} = ${н * i}`);
+    show(10, lines);
+  }
+
+  function run11() {
+    const имя = v('i11a') || 'Ученик';
+    const б = parseInt(v('i11b')) || 0;
+    let рез;
+    if (б >= 90)      рез = 'Отлично ⭐';
+    else if (б >= 70) рез = 'Хорошо 👍';
+    else              рез = 'Учись 📚';
+    show(11, [`Ученик: ${имя}`, `Баллы: ${б}`, `Итог: ${рез}`]);
+  }
+</script>
+
+</body>
+</html>
